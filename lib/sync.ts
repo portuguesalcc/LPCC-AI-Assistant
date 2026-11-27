@@ -1,6 +1,12 @@
 import { DocumentState, type Document } from "@google/genai";
 import { requireEnv } from "./config";
-import { downloadFile, isSupported, isTooLarge, listFolderRecursive } from "./drive";
+import {
+  describeUnsupported,
+  downloadFile,
+  isSupported,
+  isTooLarge,
+  listFolderRecursive,
+} from "./drive";
 import { gemini, getStoreName } from "./gemini";
 
 const DRIVE_ID_KEY = "drive_file_id";
@@ -40,8 +46,8 @@ export async function syncDriveToFileSearch(deadline: number): Promise<SyncRepor
   const storeName = (await getStoreName({ create: true }))!;
   const allFiles = await listFolderRecursive(requireEnv("GOOGLE_DRIVE_FOLDER_ID"));
   const files = allFiles.filter((f) => {
-    if (!isSupported(f)) {
-      report.skipped.push(`${f.name} (formato não suportado)`);
+    if (f.unreachableShortcut || !isSupported(f)) {
+      report.skipped.push(`${f.name} (${describeUnsupported(f)})`);
       return false;
     }
     if (isTooLarge(f)) {
