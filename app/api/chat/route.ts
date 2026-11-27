@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS, THINKING_CONFIG } from "@/lib/config";
 import { generateWithFallback, getStoreName, resetStoreCache } from "@/lib/gemini";
-import { FALLBACK_ANSWER, NO_ANSWER_TOKEN, SYSTEM_PROMPT } from "@/lib/prompt";
+import { FALLBACK_ANSWER, NO_ANSWER_TOKEN, systemPromptForToday } from "@/lib/prompt";
 import { clientIp, isRateLimited } from "@/lib/rate-limit";
 import { signSpeech } from "@/lib/speech-token";
 
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
         parts: [{ text: m.text }],
       })),
       config: {
-        systemInstruction: SYSTEM_PROMPT,
+        systemInstruction: systemPromptForToday(),
         temperature: 0.2,
         thinkingConfig: THINKING_CONFIG,
         tools: [{ fileSearch: { fileSearchStoreNames: [storeName] } }],

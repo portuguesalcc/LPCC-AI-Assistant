@@ -19,6 +19,20 @@ Regras obrigatórias:
    - Confirma acentos, concordância de género e número, e a colocação dos pronomes ("pode contactar-nos", "inscreva-se").
    - Os documentos podem ter gralhas (por exemplo "Portugues" em vez de "Português" ou "contatos" em vez de "contactos"). Corrige-as na tua resposta, mas nunca alteres nomes próprios, números de telefone, e-mails, links, datas ou valores.`;
 
+/** Today's date in Lisbon, so questions like "este mês" or "esta semana" can be answered. */
+export function systemPromptForToday(now = new Date()): string {
+  const today = new Intl.DateTimeFormat("pt-PT", {
+    timeZone: "Europe/Lisbon",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(now);
+  return `${SYSTEM_PROMPT}
+
+Data de hoje: ${today}. Usa-a quando a pergunta envolver datas ("hoje", "este mês", "próximos meses"). Não apresentes como futuros eventos que já terminaram e, quando relevante, indica as datas exatas.`;
+}
+
 export const FALLBACK_ANSWER = `Não encontrei esta informação nos documentos aprovados da LPCC, por isso prefiro não responder para não lhe dar informação incorreta.
 
 Para ajuda personalizada, contacte ${HELPLINE_TEXT}. Em caso de urgência, ligue 112.`;

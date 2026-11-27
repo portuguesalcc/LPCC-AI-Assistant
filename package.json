@@ -11,7 +11,7 @@
   "dependencies": {
     "@google/genai": "^2.31.0",
     "google-auth-library": "^11.3.1",
-    "next": "^16.4.3",
+    "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
