@@ -15,15 +15,11 @@ type Message = {
 const SILENT_WAV =
   "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
-// `label` is shown on the button; `question` is what is asked (a short label can be vague).
 const SUGGESTIONS = [
-  { label: "Que serviços disponibiliza a Liga?" },
-  {
-    label: "Informações sobre rastreios",
-    question: "Onde e quando posso fazer rastreios gratuitos da LPCC?",
-  },
-  { label: "Como posso pedir apoio social?" },
-  { label: "Como posso ser voluntário?" },
+  "Que serviços disponibiliza a Liga?",
+  "Quais são os próximos rastreios?",
+  "Como posso pedir apoio social?",
+  "Como posso ser voluntário?",
 ];
 
 const PHONE = "808 255 255";
@@ -478,14 +474,9 @@ export default function Chat() {
               diga a sua pergunta em voz alta.
             </p>
             <div className="suggestions">
-              {SUGGESTIONS.map(({ label, question }) => (
-                <button
-                  key={label}
-                  className="chip"
-                  onClick={() => send(question ?? label)}
-                  disabled={waiting}
-                >
-                  {label}
+              {SUGGESTIONS.map((q) => (
+                <button key={q} className="chip" onClick={() => send(q)} disabled={waiting}>
+                  {q}
                 </button>
               ))}
             </div>
